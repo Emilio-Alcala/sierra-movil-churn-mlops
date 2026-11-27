@@ -1,0 +1,6 @@
+{
+  "pending": true,
+  "action": "rollback_o_reinicio_de_servicio",
+  "applied_at": "2026-11-15T20:12:35",
+  "criterio": "latency_p95_ms < 200 y error_budget_burn_rate < 0.5 en la siguiente ventana"
+}

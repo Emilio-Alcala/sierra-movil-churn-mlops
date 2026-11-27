@@ -1,0 +1,10 @@
+data
+monitoring
+escalabilidad
+artifacts
+reports
+mlruns
+mlflow.db
+src
+.github
+deploy

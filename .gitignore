@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Artefactos generados por el pipeline (se publican como artefactos de GitHub Actions)
+artifacts/
+reports/
+mlflow.db
+mlruns/
+monitoring/mlflow.db
+# Logs pesados de ejecución (se conservan resúmenes en monitoring/outputs y escalabilidad/)
+monitoring/logs/*.jsonl
+escalabilidad/carga_logs/

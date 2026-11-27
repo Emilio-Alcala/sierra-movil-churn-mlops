@@ -1,0 +1,6 @@
+{"ts": "2026-11-15T19:21:53", "event": "traffic_window_sent", "window": "drift_1.csv", "requests": 500, "http_codes": {"200": 500}}
+{"ts": "2026-11-15T19:39:45", "event": "traffic_window_sent", "window": "normal_2.csv", "requests": 500, "http_codes": {"200": 500}}
+{"ts": "2026-11-15T19:40:34", "event": "traffic_window_sent", "window": "normal_3.csv", "requests": 500, "http_codes": {"200": 500}}
+{"ts": "2026-11-15T20:10:21", "event": "fault_injected", "inject_latency_ms": 700.0}
+{"ts": "2026-11-15T20:11:23", "event": "traffic_window_sent", "window": "normal_1.csv", "requests": 500, "http_codes": {"200": 500}}
+{"ts": "2026-11-15T20:15:50", "event": "traffic_window_sent", "window": "normal_2.csv", "requests": 500, "http_codes": {"200": 500}}

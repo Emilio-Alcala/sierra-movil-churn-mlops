@@ -1,0 +1,9 @@
+{"event": "monitoring_run", "window_label": "normal_1", "status": "ok", "alerts": 0, "suppressed": 0}
+{"event": "monitoring_run", "window_label": "normal_2", "status": "ok", "alerts": 0, "suppressed": 0}
+{"event": "monitoring_run", "window_label": "normal_3", "status": "ok", "alerts": 0, "suppressed": 0}
+{"ts": "2026-11-15T19:22:15", "event": "monitoring_run", "window_label": "incidenteA_deteccion", "status": "critical", "alerts": 3, "suppressed": 0}
+{"ts": "2026-11-15T19:37:05", "event": "monitoring_run", "window_label": "incidenteA_evaluacion_con_etiquetas", "status": "critical", "alerts": 3, "suppressed": 0}
+{"ts": "2026-11-15T19:40:03", "event": "monitoring_run", "window_label": "incidenteA_recuperacion_1", "status": "ok", "alerts": 0, "suppressed": 0}
+{"ts": "2026-11-15T19:41:07", "event": "monitoring_run", "window_label": "incidenteA_recuperacion_2", "status": "ok", "alerts": 0, "suppressed": 0}
+{"ts": "2026-11-15T20:11:42", "event": "monitoring_run", "window_label": "incidenteB_deteccion", "status": "critical", "alerts": 1, "suppressed": 0}
+{"ts": "2026-11-15T20:16:00", "event": "monitoring_run", "window_label": "incidenteB_recuperacion", "status": "ok", "alerts": 0, "suppressed": 0}

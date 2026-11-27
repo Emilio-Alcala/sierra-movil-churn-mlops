@@ -1,0 +1,53 @@
+{
+  "estado": "en_cuarentena",
+  "alertas": [
+    {
+      "metric": "drift_psi",
+      "value": 0.6836,
+      "severity": "critical",
+      "priority": "P2",
+      "warning_threshold": 0.1,
+      "critical_threshold": 0.25,
+      "direction": "max",
+      "consecutive_windows": 1,
+      "required_windows": 1,
+      "runbook": "runbooks/RB-01_data_drift_y_calidad.md",
+      "action": "cuarentena_de_lote_y_evaluar_reentrenamiento"
+    },
+    {
+      "metric": "contact_rate_shift_pts",
+      "value": 33.9838,
+      "severity": "critical",
+      "priority": "P2",
+      "warning_threshold": 10,
+      "critical_threshold": 20,
+      "direction": "max",
+      "consecutive_windows": 1,
+      "required_windows": 1,
+      "runbook": "runbooks/RB-01_data_drift_y_calidad.md",
+      "action": "cuarentena_de_lote_y_evaluar_reentrenamiento"
+    },
+    {
+      "metric": "mean_prob_shift",
+      "value": 0.1989,
+      "severity": "critical",
+      "priority": "P2",
+      "warning_threshold": 0.05,
+      "critical_threshold": 0.1,
+      "direction": "max",
+      "consecutive_windows": 1,
+      "required_windows": 1,
+      "runbook": "runbooks/RB-01_data_drift_y_calidad.md",
+      "action": "cuarentena_de_lote_y_evaluar_reentrenamiento"
+    }
+  ],
+  "ventana": "incidenteA_deteccion",
+  "clientes_en_ventana": 500,
+  "presupuesto_pct": 0.5082,
+  "contactos_sin_tope": 424,
+  "contactos_con_tope": 254,
+  "costo_contacto_evitado_mxn": 7820.0,
+  "valor_esperado_en_espera_mxn": 6685.3,
+  "nota": "Los clientes fuera del tope quedan en espera de validación con etiquetas; no se descartan.",
+  "solicitud_reentrenamiento": "se abre una nueva"
+}

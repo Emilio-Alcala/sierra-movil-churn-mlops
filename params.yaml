@@ -1,0 +1,39 @@
+# Parámetros versionados del pipeline (Fase III).
+# Cambiar este archivo dispara el workflow de entrenamiento: el cambio queda en Git (GitOps).
+
+datos:
+  crudo: data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv
+  limpio: data/processed/telco_churn_limpio.csv
+  esquema: data/schema.json
+  version: v1.0-datos          # etiqueta de los datos (Actividad 5)
+
+particion:
+  test_size: 0.20
+  semilla: 42
+
+modelo:                         # mejores hiperparámetros del Grid Search de la Actividad 5
+  tipo: logistic_regression
+  C: 10
+  class_weight: null
+  max_iter: 1000
+  numericas: [tenure, MonthlyCharges, TotalCharges]
+
+negocio:                        # supuestos de la Fase I (Excel ROI v2)
+  costo_contacto: 46.00         # MXN por cliente contactado
+  beneficio_vp: 244.80          # MXN por verdadero positivo (1,440 x 0.20 x 0.85)
+  umbral: 0.188                 # = costo_contacto / beneficio_vp
+  top_k: 0.15                   # tope de capacidad del call center
+
+quality_gate:                   # el candidato se rechaza si no cumple TODO
+  auc_min: 0.80
+  recall_min: 0.80              # con el umbral de negocio
+  precision_min: 0.40
+  max_caida_auc_vs_produccion: 0.01
+  # Fairness (Actividad 9, plan de escalamiento): brecha de recall por grupo (género,
+  # adulto mayor, dependientes). Etapa 1 = no superar la línea base de 19 pp (tope 0.20)
+  # ni empeorar más de 2 pp frente al modelo en producción. Etapas 2 y 3: 0.15 y 0.10.
+  max_brecha_recall_grupos: 0.20
+  max_aumento_brecha_vs_produccion: 0.02
+
+mlflow:
+  experimento: Churn_Telco_Sierra_Movil_FaseIII

@@ -1,0 +1,9 @@
+{"label": "normal_1", "ts": "2026-11-15T18:51:25", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}
+{"label": "normal_2", "ts": "2026-11-15T18:57:03", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}
+{"label": "normal_3", "ts": "2026-11-15T18:57:41", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}
+{"label": "incidenteA_deteccion", "ts": "2026-11-15T19:22:15", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "critical", "contact_rate_shift_pts": "critical", "mean_prob_shift": "critical"}}
+{"label": "incidenteA_evaluacion_con_etiquetas", "ts": "2026-11-15T19:37:05", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "critical", "contact_rate_shift_pts": "critical", "mean_prob_shift": "critical", "recall": "ok"}}
+{"label": "incidenteA_recuperacion_1", "ts": "2026-11-15T19:40:03", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}
+{"label": "incidenteA_recuperacion_2", "ts": "2026-11-15T19:41:07", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}
+{"label": "incidenteB_deteccion", "ts": "2026-11-15T20:11:42", "severities": {"latency_p95_ms": "critical", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}
+{"label": "incidenteB_recuperacion", "ts": "2026-11-15T20:16:00", "severities": {"latency_p95_ms": "ok", "error_budget_burn_rate": "ok", "drift_psi": "ok", "contact_rate_shift_pts": "ok", "mean_prob_shift": "ok"}}

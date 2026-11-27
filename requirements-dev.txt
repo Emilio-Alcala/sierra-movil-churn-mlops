@@ -1,0 +1,4 @@
+# Entorno de desarrollo y CI: API + pruebas + entrenamiento + monitoreo.
+-r requirements-monitoring.txt
+pyyaml>=6
+ruff
