@@ -1,5 +1,10 @@
 # Sierra Móvil · Predicción de churn con MLOps/GitOps
 
+[![CI](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/ci.yml/badge.svg)](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/ci.yml)
+[![Train](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/train.yml/badge.svg)](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/train.yml)
+[![Release](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/release.yml/badge.svg)](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/release.yml)
+[![Deploy](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/deploy.yml/badge.svg)](https://github.com/Emilio-Alcala/sierra-movil-churn-mlops/actions/workflows/deploy.yml)
+
 Solución de IA para **priorizar campañas de retención** en Sierra Móvil (empresa ficticia de telecomunicaciones del norte de México, ~400,000 clientes). Un modelo estima la probabilidad de que cada cliente cancele, y una regla de costos de la Fase I decide a quién contactar.
 
 > Proyecto integrador (Fase III) de *Gestión de Proyectos de Inteligencia Artificial*. Este repositorio consolida el recorrido completo: **Fase I** (¿vale la pena?) → **Fase II** (¿podemos construirlo?) → **Fase III** (¿podemos operarlo y defenderlo?).
@@ -15,6 +20,32 @@ Solución de IA para **priorizar campañas de retención** en Sierra Móvil (emp
 
 Datos: [Telco Customer Churn (IBM, Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn), 7,043 clientes, 26.5% de churn.
 
+## Pipeline MLOps/GitOps
+
+```mermaid
+flowchart LR
+    A[Cambio en Git<br/>código · datos · params] --> B{CI<br/>ci.yml}
+    B -->|ruff| B1[Lint]
+    B1 --> B2[Contrato de datos]
+    B2 --> B3[pytest<br/>API · datos · modelo]
+    A -->|data/ src/ params.yaml| C[Train<br/>train.yml]
+    C --> C1[prep → validar → entrenar]
+    C1 --> C2{Quality gate}
+    C2 -->|FAIL| X[Se detiene<br/>modelo rechazado]
+    C2 -->|PASS| C3[Artefactos + MLflow<br/>model card]
+    T[Tag vX.Y.Z] --> D[Release<br/>release.yml]
+    D --> D1[Build Docker] --> D2[Smoke test] --> D3[Push GHCR<br/>+ GitHub Release]
+    P[PR que cambia<br/>deploy/staging.env] --> E[Deploy<br/>deploy.yml]
+    E --> E1[Pull imagen] --> E2[Smoke test<br/>staging] --> M[Monitoreo<br/>Act. 8]
+```
+
+| Workflow | Disparador | Qué garantiza |
+|---|---|---|
+| `ci.yml` | Cada push y PR | Código sin errores, datos que cumplen el contrato, 34 pruebas en verde |
+| `train.yml` | Cambios en `data/`, `src/` o `params.yaml` | Reentrenamiento reproducible; un modelo que no pasa el quality gate no avanza |
+| `release.yml` | Tag `vX.Y.Z` | La imagen se publica en GHCR solo si su smoke test pasa; el modelo y su model card quedan en un GitHub Release |
+| `deploy.yml` | PR fusionado que cambia `deploy/staging.env` | GitOps: Git es la fuente de verdad del despliegue; rollback = revertir el commit |
+
 ## Estructura
 
 ```
@@ -23,6 +54,8 @@ params.yaml     hiperparámetros, supuestos de negocio y mínimos del quality ga
 data/           raw/ (Kaggle) · processed/ (limpio) · schema.json (contrato de datos)
 model/          modelo en producción (model.skops, formato seguro sin pickle)
 app/            API FastAPI + frontend HTML + observabilidad (logs y trazas por solicitud)
+scripts/        smoke_test.py (prueba de un despliegue en ejecución)
+.github/        workflows de CI, entrenamiento, release y deploy
 tests/          pruebas de API, observabilidad, datos y modelo (pytest)
 monitoring/     monitoreo de drift, SLO, alertas, respuesta a incidentes y runbooks (Act. 8)
 escalabilidad/  pruebas de carga y de lote, análisis FinOps (Act. 9)

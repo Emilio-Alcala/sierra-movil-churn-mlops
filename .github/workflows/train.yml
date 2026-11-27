@@ -1,0 +1,76 @@
+# Entrenamiento continuo (CT): reentrena cuando cambian datos, código de ML o parámetros.
+# El quality gate decide si el candidato es apto; si falla, el workflow falla y queda registrado.
+name: Train
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "src/**", "params.yaml"]
+  pull_request:
+    branches: [main]
+    paths: ["data/**", "src/**", "params.yaml"]
+  workflow_dispatch:
+    inputs:
+      grid:
+        description: "Repetir el Grid Search de la Actividad 5"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  entrenar:
+    name: Entrenar + quality gate + MLflow
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+
+      - name: 1. Preparar datos (crudo -> limpio)
+        run: python -m src.prep
+
+      - name: 2. Validar datos
+        run: python -m src.validate_data
+
+      - name: 3. Entrenar y aplicar quality gate
+        id: train
+        run: python -m src.train --mlflow ${{ inputs.grid && '--grid' || '' }}
+
+      - name: Resumen de la corrida
+        if: always()
+        run: |
+          python - <<'EOF' >> $GITHUB_STEP_SUMMARY
+          import json, pathlib
+          ruta = pathlib.Path("artifacts/candidate/metrics.json")
+          if not ruta.exists():
+              print("### El entrenamiento no produjo métricas"); raise SystemExit
+          m = json.loads(ruta.read_text(encoding="utf-8"))
+          c, p, g = m["metricas_candidato"], m["metricas_produccion"] or {}, m["quality_gate"]
+          print(f"## Quality gate: {'✅ APROBADO' if g['aprobado'] else '❌ RECHAZADO'}")
+          print(f"Commit `{m['git_sha']}` · datos `{m['datos']}` · {m['hiperparametros']}\n")
+          print("| Métrica | Candidato | Producción |\n|---|---|---|")
+          for k in ["auc", "recall", "precision", "f1", "pct_marcados", "precision_top15",
+                    "valor_neto_por_cliente_mxn", "brecha_recall_gender",
+                    "brecha_recall_SeniorCitizen", "brecha_recall_Dependents"]:
+              print(f"| {k} | {c[k]} | {p.get(k, '-')} |")
+          print("\n| Regla | Resultado |\n|---|---|")
+          for r, ok in g["reglas"].items():
+              print(f"| {r} | {'PASS' if ok else 'FAIL'} |")
+          EOF
+
+      - name: Publicar modelo candidato, model card y corrida de MLflow
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelo-candidato-${{ github.sha }}
+          path: |
+            artifacts/candidate/
+            mlflow.db
+            reports/data_validation.json
+          retention-days: 90

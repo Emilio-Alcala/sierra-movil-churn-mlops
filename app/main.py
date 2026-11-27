@@ -6,6 +6,7 @@ Backend FastAPI    -> carga el modelo final de la Actividad 6 (regresión logís
   GET  /info       -> metadatos del modelo y supuestos de negocio
   POST /predict    -> predicción para un cliente (JSON)
 """
+import os
 from pathlib import Path
 from typing import Literal
 
@@ -25,7 +26,8 @@ MODELO_RUTA = BASE.parent / "model" / "model.skops"
 UMBRAL = 0.188             # = COSTO_CONTACTO / BENEFICIO_VP
 COSTO_CONTACTO = 46.00     # MXN por cliente contactado
 BENEFICIO_VP = 244.80      # MXN: 1,440 x 0.20 x 0.85
-VERSION_API = "1.0.0"
+VERSION_API = os.getenv("APP_VERSION", "1.0.0")   # Fase III: lo fija el pipeline de CD (tag vX.Y.Z)
+GIT_SHA = os.getenv("GIT_SHA", "local")          # commit exacto de la imagen (trazabilidad)
 
 SiNo = Literal["Yes", "No"]
 
@@ -87,6 +89,7 @@ def info():
         "beneficio_esperado_por_vp_mxn": BENEFICIO_VP,
         "n_variables_entrada": len(Cliente.model_fields),
         "version_api": VERSION_API,
+        "git_sha": GIT_SHA,
     }
 
 

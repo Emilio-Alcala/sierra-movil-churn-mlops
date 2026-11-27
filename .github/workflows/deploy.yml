@@ -1,0 +1,70 @@
+# Deploy (CD, parte 2 - GitOps): el estado deseado vive en Git (deploy/staging.env).
+# Fusionar un PR que cambia IMAGE_TAG despliega esa versión; revertir el commit hace rollback.
+# Entorno simulado: el runner de GitHub Actions hace de servidor de staging.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["deploy/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  staging:
+    name: Desplegar en staging (simulado)
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer estado deseado (manifiesto GitOps)
+        id: m
+        run: |
+          set -a; source deploy/staging.env; set +a
+          echo "tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
+          echo "imagen=ghcr.io/${GITHUB_REPOSITORY,,}:$IMAGE_TAG" >> $GITHUB_OUTPUT
+          echo "### Estado deseado: \`ghcr.io/${GITHUB_REPOSITORY,,}:$IMAGE_TAG\`" >> $GITHUB_STEP_SUMMARY
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Descargar y arrancar la versión del manifiesto
+        run: |
+          docker pull ${{ steps.m.outputs.imagen }}
+          docker run -d --name api -p 8000:8000 --env-file deploy/staging.env ${{ steps.m.outputs.imagen }}
+
+      - name: Smoke test del despliegue
+        run: |
+          pip install requests
+          python scripts/smoke_test.py http://localhost:8000 --version ${{ steps.m.outputs.tag }}
+
+      - name: Registro del despliegue
+        if: always()
+        run: |
+          echo "| Campo | Valor |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|" >> $GITHUB_STEP_SUMMARY
+          echo "| Commit del manifiesto | \`${GITHUB_SHA::7}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Imagen | \`${{ steps.m.outputs.imagen }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| Resultado | ${{ job.status }} |" >> $GITHUB_STEP_SUMMARY
+          docker logs api > deploy_logs.txt 2>&1 || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deploy-staging-${{ steps.m.outputs.tag }}
+          path: |
+            deploy_logs.txt
+            reports/resultados_pruebas_api.csv

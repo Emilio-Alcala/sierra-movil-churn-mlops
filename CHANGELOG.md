@@ -7,6 +7,8 @@ Versionado semántico. Código, datos y modelo se versionan juntos con tags `vX.
 - Pipeline de datos y entrenamiento reproducible: `src/prep.py`, `src/validate_data.py`, `src/train.py`, `params.yaml`.
 - Contrato de datos `data/schema.json` y quality gate (desempeño, negocio, fairness, no regresión).
 - Pruebas de datos (`tests/test_data.py`) y de modelo (`tests/test_model.py`).
+- Workflows de GitHub Actions: `ci.yml`, `train.yml`, `release.yml` (GHCR + GitHub Release) y `deploy.yml` (GitOps).
+- `scripts/smoke_test.py`; la API expone versión y commit (`APP_VERSION`, `GIT_SHA`) en `/info`.
 - Consolidación de documentación previa en `docs/` (Fase I, Act. 5, Fase II, Act. 8, Act. 9).
 
 ## [1.0.0] - Fase II / Actividades 8 y 9 (antecedentes)

@@ -4,8 +4,13 @@
 FROM python:3.14-slim
 
 # Evita que Python cree archivos .pyc y que el buffer de salida se almacene en memoria
+# Fase III: versión y commit los inyecta el pipeline de CD (docker build --build-arg)
+ARG APP_VERSION=dev
+ARG GIT_SHA=local
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    APP_VERSION=${APP_VERSION} \
+    GIT_SHA=${GIT_SHA}
 
 # Define el directorio de trabajo dentro del contenedor
 WORKDIR /app

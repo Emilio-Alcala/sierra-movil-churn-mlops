@@ -1,8 +1,9 @@
 """Pruebas contra el servicio EN EJECUCIÓN (contenedor o local).
 Uso:   python tests/pruebas_api.py [URL_BASE]     (por defecto http://localhost:8000)
-Genera docs/evidencias/resultados_pruebas.csv y resumen en consola.
+Genera reports/resultados_pruebas_api.csv (o la ruta de PRUEBAS_SALIDA) y resumen en consola.
 """
 import csv
+import os
 import sys
 import time
 from pathlib import Path
@@ -15,7 +16,7 @@ from casos import CASOS
 # Configuración de URLs y rutas de salida del reporte
 DEFAULT_URL = "http://localhost:8000"
 URL = (sys.argv[1] if len(sys.argv) > 1 else DEFAULT_URL).rstrip("/")
-SALIDA = Path(__file__).resolve().parents[1] / "docs" / "evidencias" / "resultados_pruebas.csv"
+SALIDA = Path(os.getenv("PRUEBAS_SALIDA", Path(__file__).resolve().parents[1] / "reports" / "resultados_pruebas_api.csv"))
 
 # Verificar el estado de salud del servicio antes de iniciar las pruebas
 health_url = f"{URL}/health"

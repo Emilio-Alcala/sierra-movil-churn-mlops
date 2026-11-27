@@ -1,0 +1,89 @@
+# CI: se ejecuta en cada push y en cada Pull Request hacia main.
+# Un PR no se puede fusionar si alguno de estos jobs falla (protección de rama, paso 3).
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags-ignore: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.14"   # misma versión del entrenamiento y del Dockerfile
+
+jobs:
+  lint:
+    name: Calidad de código (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install ruff
+      - run: ruff check . --output-format=github
+
+  datos:
+    name: Pruebas de datos (contrato)
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Validar datos contra data/schema.json
+        run: python -m src.validate_data
+      - name: Resumen
+        if: always()
+        run: |
+          echo "### Validación de datos" >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          cat reports/data_validation.json >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reporte-validacion-datos
+          path: reports/data_validation.json
+
+  pruebas:
+    name: Pruebas automatizadas (pytest)
+    runs-on: ubuntu-latest
+    needs: datos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: pytest (API, observabilidad, datos y modelo)
+        run: pytest -v --junitxml=reports/pytest.xml
+      - name: Resumen
+        if: always()
+        run: |
+          python - <<'EOF' >> $GITHUB_STEP_SUMMARY
+          import xml.etree.ElementTree as ET
+          s = ET.parse("reports/pytest.xml").getroot().find("testsuite")
+          t, f, e, k = (int(s.get(x)) for x in ("tests", "failures", "errors", "skipped"))
+          print(f"### Pruebas: {t - f - e - k} PASS / {f + e} FAIL / {k} omitidas (de {t})")
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reporte-pytest
+          path: reports/pytest.xml
