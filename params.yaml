@@ -14,7 +14,7 @@ particion:
 modelo:                         # mejores hiperparámetros del Grid Search de la Actividad 5
   tipo: logistic_regression
   C: 10
-  class_weight: balanced
+  class_weight: null
   max_iter: 1000
   numericas: [tenure, MonthlyCharges, TotalCharges]
 
