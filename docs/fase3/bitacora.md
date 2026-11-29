@@ -13,3 +13,8 @@ Registro de decisiones, problemas y resultados (evidencia de autenticidad del pr
 | 2026-11-27 | 2. Pipeline | Se diseñan 4 workflows separados por responsabilidad (CI, CT, release, deploy) en lugar de uno solo: cada uno tiene su disparador y su evidencia. | `ci.yml`, `train.yml`, `release.yml`, `deploy.yml` validados con actionlint |
 | 2026-11-27 | 2. Pipeline | Decisión: la imagen se construye y prueba **antes** de publicarse en GHCR (no se publica una imagen rota). Versión y commit se inyectan en la imagen y se verifican en `/info`. | Smoke test local: 15/15 casos PASS; versión incorrecta detectada como FAIL |
 | 2026-11-27 | 2. Pipeline | Decisión GitOps: el despliegue se dispara por un cambio en `deploy/staging.env` vía PR (estado deseado en Git), no por el tag. | Rollback = revertir el commit del manifiesto |
+| 2026-11-27 | 2. Pipeline | Push de workflows; CI, Train (manual) y Release v1.1.0 ejecutados en GitHub. | Imagen en GHCR + GitHub Release v1.1.0 |
+| 2026-11-27 | 3. GitOps | Protección de `main` (ruleset): solo por PR, CI obligatorio en verde, sin force push ni borrado. Plantilla de PR con checklist. | Captura del ruleset |
+| 2026-11-27 | 3. GitOps | Primer despliegue a staging por PR: se crea `deploy/staging.env` con `IMAGE_TAG=1.1.0`. | Run de `Deploy` + entorno `staging` en GitHub |
+| 2026-11-27 | 3. GitOps | Simulación 1 (datos): actualización mensual con plan nuevo "Fiber optic 1Gbps" y TotalCharges vacíos. | CI bloquea el PR (contrato de datos FAIL); PR cerrado sin fusionar |
+| 2026-11-27 | 3. GitOps | Simulación 2 (modelo): `class_weight=balanced` para subir recall. Recall 0.97 pero precisión 0.387 con umbral 0.188 (contactaría a casi todos). | Quality gate RECHAZADO; se revierte el cambio y el PR vuelve a verde |

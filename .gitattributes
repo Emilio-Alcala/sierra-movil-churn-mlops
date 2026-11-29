@@ -1,0 +1,4 @@
+# Archivos que leen los workflows en Linux: siempre con saltos de línea LF
+deploy/*.env text eol=lf
+*.yml text eol=lf
+*.sh text eol=lf
