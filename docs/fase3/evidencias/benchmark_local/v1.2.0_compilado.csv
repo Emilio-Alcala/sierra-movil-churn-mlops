@@ -1,0 +1,4 @@
+clientes,solicitudes,req_s,p50_ms,p95_ms,p99_ms,media_ms,errores_pct,cpu_prom_pct,cpu_max_pct,ram_max_mb
+1,4287,535.8,1.7,2.3,3.1,1.8,0.0,,,
+10,6328,790.2,12.1,17.5,20.9,12.6,0.0,,,
+20,7031,877.7,21.4,30.0,41.3,22.7,0.0,,,

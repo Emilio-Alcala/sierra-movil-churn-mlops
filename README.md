@@ -16,6 +16,7 @@ Solución de IA para **priorizar campañas de retención** en Sierra Móvil (emp
 | AUC | 0.842 |
 | Recall con umbral 0.188 | 0.874 (detecta 87% de las bajas) |
 | Precisión con umbral 0.188 | 0.457 |
+| Latencia p95 con 20 clientes (v1.2.0) | 30 ms (antes 383 ms; 13.7x más solicitudes por segundo) |
 | Umbral de decisión | 0.188 = costo de contacto $46 / beneficio por baja evitada $244.80 |
 
 Datos: [Telco Customer Churn (IBM, Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn), 7,043 clientes, 26.5% de churn.
@@ -41,9 +42,10 @@ flowchart LR
 
 | Workflow | Disparador | Qué garantiza |
 |---|---|---|
-| `ci.yml` | Cada push y PR | Código sin errores, datos que cumplen el contrato, 34 pruebas en verde |
+| `ci.yml` | Cada push y PR | Código sin errores, datos que cumplen el contrato, 37 pruebas en verde |
 | `train.yml` | Cambios en `data/`, `src/` o `params.yaml` | Reentrenamiento reproducible; un modelo que no pasa el quality gate no avanza |
 | `release.yml` | Tag `vX.Y.Z` | La imagen se publica en GHCR solo si su smoke test pasa; el modelo y su model card quedan en un GitHub Release |
+| `benchmark.yml` | Manual (dos versiones) | Comparación de carga antes/después en el mismo runner (optimización basada en datos) |
 | `deploy.yml` | PR fusionado que cambia `deploy/staging.env` | GitOps: Git es la fuente de verdad del despliegue; rollback = revertir el commit |
 
 ## Estructura
@@ -72,7 +74,7 @@ pip install -r requirements-dev.txt
 python -m src.prep            # crudo -> limpio (determinista)
 python -m src.validate_data   # contrato de datos: PASS / FAIL
 python -m src.train --mlflow  # entrena, compara con producción y aplica el quality gate
-pytest                        # 34 pruebas: API, observabilidad, datos y modelo
+pytest                        # 37 pruebas: API, observabilidad, datos y modelo
 uvicorn app.main:app --reload # API en http://127.0.0.1:8000
 ```
 
