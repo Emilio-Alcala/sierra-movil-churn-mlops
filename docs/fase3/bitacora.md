@@ -18,3 +18,7 @@ Registro de decisiones, problemas y resultados (evidencia de autenticidad del pr
 | 2026-11-27 | 3. GitOps | Primer despliegue a staging por PR: se crea `deploy/staging.env` con `IMAGE_TAG=1.1.0`. | Run de `Deploy` + entorno `staging` en GitHub |
 | 2026-11-27 | 3. GitOps | Simulación 1 (datos): actualización mensual con plan nuevo "Fiber optic 1Gbps" y TotalCharges vacíos. | CI bloquea el PR (contrato de datos FAIL); PR cerrado sin fusionar |
 | 2026-11-27 | 3. GitOps | Simulación 2 (modelo): `class_weight=balanced` para subir recall. Recall 0.97 pero precisión 0.387 con umbral 0.188 (contactaría a casi todos). | Quality gate RECHAZADO; se revierte el cambio y el PR vuelve a verde |
+| 2026-11-29 | 3. GitOps | Ruleset, PR de herramientas, primer deploy a staging (1.1.0) y simulaciones de datos y modelo ejecutados. | Todo verde/rojo según lo esperado (capturas F3_09 a F3_16) |
+| 2026-11-29 | 4. Optimización | Perfilado: `predict_proba` tarda ~7 ms por solicitud (DataFrame + ColumnTransformer + OneHotEncoder); explica el techo de la Act. 9 (p95 hasta 234 ms, 25-99 req/s). | Medición con 300 repeticiones |
+| 2026-11-29 | 4. Optimización | Decisión: inferencia compilada (suma de pesos del mismo modelo) con fallback a scikit-learn; no se reentrena ni cambia el modelo. | 37 pruebas PASS; equivalencia < 1e-9 en 7,043 clientes; ninguna decisión cambia |
+| 2026-11-29 | 4. Optimización | Benchmark local (8 s por nivel). 20 clientes: p95 383 → 30 ms; 64 → 878 req/s; 0% errores. | `docs/fase3/evidencias/benchmark_local/` |

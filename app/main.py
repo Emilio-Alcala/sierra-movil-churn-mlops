@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app import observabilidad  # Actividad 8: logs y trazas por solicitud
+from app.inferencia import Predictor  # Fase III: inferencia compilada (v1.2.0)
 
 BASE = Path(__file__).resolve().parent
 MODELO_RUTA = BASE.parent / "model" / "model.skops"
@@ -43,6 +44,9 @@ app.middleware("http")(observabilidad.middleware_observabilidad)
 # El modelo se carga una sola vez al arrancar el proceso.
 # trusted=False (por defecto): el modelo rechaza el archivo si contiene tipos no confiables
 modelo = sio.load(MODELO_RUTA, trusted=False)
+# Fase III (v1.2.0): misma predicción, ~100x más rápida. INFERENCIA=sklearn fuerza el camino original.
+predictor = Predictor(modelo) if os.getenv("INFERENCIA", "compilado") != "sklearn" else None
+MODO_INFERENCIA = predictor.modo if predictor else "sklearn"
 
 
 class Cliente(BaseModel):
@@ -90,6 +94,7 @@ def info():
         "n_variables_entrada": len(Cliente.model_fields),
         "version_api": VERSION_API,
         "git_sha": GIT_SHA,
+        "modo_inferencia": MODO_INFERENCIA,
     }
 
 
@@ -98,9 +103,12 @@ def predict(cliente: Cliente, request: Request):
     marcas = observabilidad.Marcas(request)
     marcas.etapa("validation")          # desde que llegó la solicitud hasta validar la entrada
 
-    df = pd.DataFrame([cliente.model_dump()])
+    datos = cliente.model_dump()
     observabilidad.inyectar_latencia()  # falla simulada; no hace nada si INJECT_LATENCY_MS = 0
-    prob = float(modelo.predict_proba(df)[0, 1])
+    if predictor is not None:
+        prob = predictor.probabilidad(datos)
+    else:
+        prob = float(modelo.predict_proba(pd.DataFrame([datos]))[0, 1])
     marcas.etapa("inference")
 
     contactar = prob >= UMBRAL
@@ -112,7 +120,7 @@ def predict(cliente: Cliente, request: Request):
     else:
         nivel = "Bajo"
     marcas.etapa("decision")
-    marcas.guardar(features=cliente.model_dump(), probability=round(prob, 6),
+    marcas.guardar(features=datos, probability=round(prob, 6),
                    prediction=int(contactar), model_version=VERSION_API)
     return {
         "probabilidad_churn": round(prob, 4),

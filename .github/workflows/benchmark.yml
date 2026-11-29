@@ -1,0 +1,71 @@
+# Benchmark (optimización basada en datos): compara dos versiones publicadas en GHCR
+# en el MISMO runner y con la MISMA prueba de carga de la Actividad 9 (escalabilidad/load_test.py).
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Versión de referencia (antes)"
+        default: "1.1.0"
+      nueva:
+        description: "Versión candidata (después)"
+        default: "1.2.0"
+      segundos:
+        description: "Segundos por nivel de concurrencia"
+        default: "15"
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  comparar:
+    name: Carga ${{ inputs.base }} vs ${{ inputs.nueva }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Prueba de carga por versión (1, 5, 10 y 20 clientes)
+        run: |
+          IMG=ghcr.io/${GITHUB_REPOSITORY,,}
+          mkdir -p reports/benchmark
+          for v in ${{ inputs.base }} ${{ inputs.nueva }}; do
+            docker pull -q $IMG:$v
+            docker run -d --name api_$v -p 8000:8000 $IMG:$v
+            for i in $(seq 1 30); do curl -sf http://localhost:8000/health >/dev/null && break; sleep 1; done
+            curl -s http://localhost:8000/info; echo
+            python escalabilidad/load_test.py --url http://localhost:8000 --seconds ${{ inputs.segundos }} \
+              --levels 1,5,10,20 --out reports/benchmark/carga_$v.csv
+            docker stats --no-stream --format "{{.Name}} CPU {{.CPUPerc}} RAM {{.MemUsage}}" api_$v
+            docker rm -f api_$v
+          done
+
+      - name: Resumen antes vs después
+        run: |
+          python - <<'EOF' >> $GITHUB_STEP_SUMMARY
+          import csv
+          b, n = "${{ inputs.base }}", "${{ inputs.nueva }}"
+          leer = lambda v: {r["clientes"]: r for r in csv.DictReader(open(f"reports/benchmark/carga_{v}.csv"))}
+          A, B = leer(b), leer(n)
+          print(f"## Benchmark v{b} vs v{n} (mismo runner)\n")
+          print(f"| Clientes | p95 v{b} (ms) | p95 v{n} (ms) | Mejora p95 | req/s v{b} | req/s v{n} | Mejora req/s | Errores v{n} |")
+          print("|---|---|---|---|---|---|---|---|")
+          for c in A:
+              pa, pb = float(A[c]["p95_ms"]), float(B[c]["p95_ms"])
+              ra, rb = float(A[c]["req_s"]), float(B[c]["req_s"])
+              print(f"| {c} | {pa} | {pb} | {pa / pb:.1f}x | {ra} | {rb} | {rb / ra:.1f}x | {B[c]['errores_pct']}% |")
+          EOF
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-${{ inputs.base }}-vs-${{ inputs.nueva }}
+          path: reports/benchmark/
