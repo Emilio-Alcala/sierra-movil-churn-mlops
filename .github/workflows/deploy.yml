@@ -30,6 +30,7 @@ jobs:
       - name: Leer estado deseado (manifiesto GitOps)
         id: m
         run: |
+          sed -i 's/\r$//' deploy/staging.env   # por si el archivo se editó en Windows (CRLF)
           set -a; source deploy/staging.env; set +a
           echo "tag=$IMAGE_TAG" >> $GITHUB_OUTPUT
           echo "imagen=ghcr.io/${GITHUB_REPOSITORY,,}:$IMAGE_TAG" >> $GITHUB_OUTPUT
