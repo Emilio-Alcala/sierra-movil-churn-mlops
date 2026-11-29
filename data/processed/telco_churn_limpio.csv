@@ -7042,3 +7042,43 @@ customerID,gender,SeniorCitizen,Partner,Dependents,tenure,PhoneService,MultipleL
 4801-JZAZL,Female,No,Yes,Yes,11,No,No,DSL,Yes,No,No,No,No,No,Month-to-month,Yes,Electronic check,29.6,346.45,0
 8361-LTMKD,Male,Yes,Yes,No,4,Yes,Yes,Fiber optic,No,No,No,No,No,No,Month-to-month,Yes,Mailed check,74.4,306.6,1
 3186-AJIEK,Male,No,No,No,66,Yes,No,Fiber optic,Yes,No,Yes,Yes,Yes,Yes,Two year,Yes,Bank transfer (automatic),105.65,6844.5,0
+NEW-0000,Male,No,Yes,Yes,6,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,Yes,Electronic check,69.8,,0
+NEW-0001,Male,Yes,No,No,16,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,No,Electronic check,69.65,,0
+NEW-0002,Female,No,No,No,58,Yes,Yes,Fiber optic 1Gbps,Yes,Yes,Yes,No,Yes,Yes,One year,Yes,Electronic check,107.75,,0
+NEW-0003,Male,No,Yes,No,72,Yes,Yes,Fiber optic 1Gbps,Yes,Yes,Yes,Yes,Yes,Yes,One year,Yes,Bank transfer (automatic),117.8,,1
+NEW-0004,Male,No,No,No,70,Yes,Yes,Fiber optic 1Gbps,Yes,No,No,Yes,Yes,Yes,Two year,Yes,Credit card (automatic),104.0,,1
+NEW-0005,Male,No,Yes,Yes,72,Yes,Yes,Fiber optic 1Gbps,No,Yes,Yes,No,Yes,Yes,One year,Yes,Credit card (automatic),104.45,,0
+NEW-0006,Male,No,Yes,Yes,72,Yes,No,Fiber optic 1Gbps,Yes,No,Yes,Yes,Yes,Yes,Two year,Yes,Credit card (automatic),104.9,,0
+NEW-0007,Female,No,Yes,No,36,Yes,Yes,Fiber optic 1Gbps,Yes,Yes,Yes,Yes,No,Yes,Two year,Yes,Credit card (automatic),106.05,,0
+NEW-0008,Female,No,No,No,22,Yes,Yes,Fiber optic 1Gbps,No,No,No,No,No,No,One year,Yes,Credit card (automatic),76.0,,0
+NEW-0009,Female,Yes,No,No,32,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,Yes,Month-to-month,Yes,Electronic check,79.5,,0
+NEW-0010,Male,No,Yes,No,9,Yes,No,Fiber optic 1Gbps,No,Yes,Yes,No,No,No,Month-to-month,Yes,Electronic check,79.9,,1
+NEW-0011,Female,No,Yes,No,41,Yes,Yes,Fiber optic 1Gbps,Yes,Yes,Yes,Yes,Yes,Yes,Month-to-month,Yes,Bank transfer (automatic),113.6,,1
+NEW-0012,Female,No,No,No,11,Yes,Yes,Fiber optic 1Gbps,No,No,Yes,No,Yes,Yes,Month-to-month,Yes,Electronic check,100.75,,1
+NEW-0013,Male,No,Yes,No,10,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,Yes,Electronic check,70.1,,1
+NEW-0014,Male,No,Yes,Yes,39,Yes,No,Fiber optic 1Gbps,No,Yes,No,No,Yes,No,Month-to-month,Yes,Mailed check,86.3,,1
+NEW-0015,Male,No,No,No,1,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,No,Electronic check,70.4,70.4,1
+NEW-0016,Female,No,Yes,Yes,68,Yes,Yes,Fiber optic 1Gbps,No,No,No,No,Yes,No,One year,Yes,Electronic check,83.0,5685.8,1
+NEW-0017,Female,Yes,No,No,45,Yes,Yes,Fiber optic 1Gbps,No,No,Yes,No,Yes,Yes,One year,Yes,Bank transfer (automatic),102.15,4735.35,0
+NEW-0018,Female,No,Yes,No,5,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,No,Electronic check,69.95,330.15,1
+NEW-0019,Male,No,Yes,No,72,Yes,Yes,Fiber optic 1Gbps,No,Yes,Yes,Yes,Yes,Yes,Two year,Yes,Credit card (automatic),109.75,7758.9,0
+NEW-0020,Female,No,No,No,47,Yes,No,Fiber optic 1Gbps,Yes,No,No,No,No,No,Month-to-month,No,Credit card (automatic),75.45,3545.1,0
+NEW-0021,Male,No,No,No,54,Yes,No,Fiber optic 1Gbps,Yes,No,Yes,Yes,No,No,One year,No,Electronic check,84.4,4484.05,0
+NEW-0022,Female,Yes,Yes,No,38,Yes,Yes,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,Yes,Bank transfer (automatic),74.95,2869.85,1
+NEW-0023,Male,No,Yes,Yes,60,Yes,Yes,Fiber optic 1Gbps,Yes,No,Yes,No,Yes,No,One year,Yes,Bank transfer (automatic),95.4,5812.0,0
+NEW-0024,Female,No,Yes,No,42,Yes,Yes,Fiber optic 1Gbps,No,No,Yes,Yes,No,No,Month-to-month,Yes,Credit card (automatic),85.9,3729.75,0
+NEW-0025,Female,No,No,No,48,Yes,Yes,Fiber optic 1Gbps,No,Yes,Yes,No,Yes,Yes,Month-to-month,Yes,Bank transfer (automatic),107.4,5121.3,1
+NEW-0026,Male,No,Yes,Yes,59,Yes,Yes,Fiber optic 1Gbps,No,No,Yes,No,Yes,Yes,Two year,Yes,Credit card (automatic),99.5,5861.75,0
+NEW-0027,Male,No,Yes,No,1,Yes,Yes,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,Yes,Bank transfer (automatic),74.6,74.6,1
+NEW-0028,Female,No,Yes,Yes,64,Yes,Yes,Fiber optic 1Gbps,Yes,Yes,No,Yes,Yes,Yes,Two year,No,Bank transfer (automatic),110.3,6997.3,0
+NEW-0029,Male,Yes,Yes,No,4,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,Yes,Electronic check,70.2,280.35,0
+NEW-0030,Female,No,Yes,Yes,16,Yes,No,Fiber optic 1Gbps,No,Yes,No,No,No,No,Month-to-month,No,Bank transfer (automatic),73.25,1195.75,0
+NEW-0031,Female,Yes,Yes,No,68,Yes,Yes,Fiber optic 1Gbps,No,Yes,No,No,Yes,Yes,Month-to-month,Yes,Electronic check,100.2,6851.65,1
+NEW-0032,Female,No,Yes,No,21,Yes,No,Fiber optic 1Gbps,No,No,Yes,Yes,No,No,One year,No,Electronic check,79.2,1742.45,0
+NEW-0033,Male,No,Yes,Yes,20,Yes,No,Fiber optic 1Gbps,No,No,No,No,No,No,Month-to-month,Yes,Electronic check,70.45,1470.95,1
+NEW-0034,Male,No,No,No,1,Yes,No,Fiber optic 1Gbps,No,No,Yes,No,Yes,No,Month-to-month,Yes,Electronic check,84.85,84.85,1
+NEW-0035,Male,No,No,Yes,22,Yes,No,Fiber optic 1Gbps,No,Yes,Yes,No,Yes,No,Month-to-month,Yes,Electronic check,89.4,2001.5,1
+NEW-0036,Male,Yes,No,No,9,Yes,Yes,Fiber optic 1Gbps,No,No,No,No,No,Yes,Month-to-month,Yes,Electronic check,85.05,746.5,1
+NEW-0037,Female,No,Yes,No,67,Yes,Yes,Fiber optic 1Gbps,No,Yes,Yes,No,Yes,Yes,One year,Yes,Bank transfer (automatic),105.7,6816.95,0
+NEW-0038,Female,No,No,No,12,Yes,No,Fiber optic 1Gbps,Yes,No,No,No,Yes,No,One year,Yes,Credit card (automatic),85.15,979.05,0
+NEW-0039,Male,No,Yes,Yes,28,Yes,No,Fiber optic 1Gbps,No,No,Yes,No,Yes,No,Month-to-month,No,Electronic check,85.45,2289.9,0
