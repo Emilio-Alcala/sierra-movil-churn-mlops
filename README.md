@@ -16,7 +16,7 @@ Solución de IA para **priorizar campañas de retención** en Sierra Móvil (emp
 | AUC | 0.842 |
 | Recall con umbral 0.188 | 0.874 (detecta 87% de las bajas) |
 | Precisión con umbral 0.188 | 0.457 |
-| Latencia p95 con 20 clientes (v1.2.0) | 30 ms (antes 383 ms; 13.7x más solicitudes por segundo) |
+| Latencia p95 con 20 clientes (v1.2.0, GitHub Actions) | 30.9 ms (antes 186.3 ms; 5.1x más solicitudes por segundo) |
 | Umbral de decisión | 0.188 = costo de contacto $46 / beneficio por baja evitada $244.80 |
 
 Datos: [Telco Customer Churn (IBM, Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn), 7,043 clientes, 26.5% de churn.
@@ -102,4 +102,4 @@ Las reglas de fairness siguen el plan de escalamiento responsable de la Activida
 | Act. 9 | Escalabilidad, FinOps, auditoría ética | `escalabilidad/`, `docs/act9/` |
 | Fase III | CI/CD, pruebas de datos y modelo, versionado, GitOps | `.github/workflows/`, `src/`, `docs/fase3/` |
 
-Autor: Emilio ([@Emilio-Alcala](https://github.com/Emilio-Alcala)) · Licencia: uso académico.
+Autor: Emilio Alcalá Aguirre ([@Emilio-Alcala](https://github.com/Emilio-Alcala)) · Licencia: uso académico.

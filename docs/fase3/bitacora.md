@@ -22,3 +22,6 @@ Registro de decisiones, problemas y resultados (evidencia de autenticidad del pr
 | 2026-11-29 | 4. Optimización | Perfilado: `predict_proba` tarda ~7 ms por solicitud (DataFrame + ColumnTransformer + OneHotEncoder); explica el techo de la Act. 9 (p95 hasta 234 ms, 25-99 req/s). | Medición con 300 repeticiones |
 | 2026-11-29 | 4. Optimización | Decisión: inferencia compilada (suma de pesos del mismo modelo) con fallback a scikit-learn; no se reentrena ni cambia el modelo. | 37 pruebas PASS; equivalencia < 1e-9 en 7,043 clientes; ninguna decisión cambia |
 | 2026-11-29 | 4. Optimización | Benchmark local (8 s por nivel). 20 clientes: p95 383 → 30 ms; 64 → 878 req/s; 0% errores. | `docs/fase3/evidencias/benchmark_local/` |
+| 2026-11-29 | 5. Documentos | Documento del pipeline (9 págs.) y documento técnico de operación (10 págs.) en .docx, con diagrama del pipeline y gráfica del benchmark. | `docs/fase3/` |
+| 2026-11-29 | 4. Optimización | Benchmark #1 en GitHub Actions (mismo runner, 15 s por nivel). 20 clientes: p95 186.3 → 30.9 ms; 148.6 → 753.6 req/s (5.1×); errores 0.28%. La mejora es menor que en la laptop pero consistente en todos los niveles. | Captura F3_17; `scripts/grafica_benchmark.py` genera la Figura 3 |
+| 2026-11-29 | 6. Portfolio | Portfolio de 10 diapositivas en PowerPoint con notas del orador que sirven de guion del video. | `docs/fase3/` |

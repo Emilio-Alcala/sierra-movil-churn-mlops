@@ -1,0 +1,1 @@
+Valores transcritos del resumen del run Benchmark #1 de GitHub Actions (captura F3_17). Los CSV completos están en el artefacto benchmark-1.1.0-vs-1.2.0 del run; si los descargas, puedes reemplazar estos archivos.

@@ -9,8 +9,9 @@ Versionado semántico. Código, datos y modelo se versionan juntos con tags `vX.
 - `/info` reporta `modo_inferencia`; `INFERENCIA=sklearn` fuerza el camino original (fallback).
 ### Agregado
 - `tests/test_inferencia.py` (equivalencia y fallback) y workflow `benchmark.yml` (v1.1.0 vs v1.2.0 en el mismo runner).
-### Medido (local, 20 clientes concurrentes)
-- p95 383 ms -> 30 ms (12.8x); rendimiento 64 -> 878 req/s (13.7x); 0% errores.
+### Medido (20 clientes concurrentes)
+- GitHub Actions (Benchmark #1, mismo runner): p95 186.3 -> 30.9 ms (6.0x); 148.6 -> 753.6 req/s (5.1x); errores 0.28%.
+- Laptop: p95 383 -> 30 ms; 64 -> 878 req/s; 0% errores.
 
 ## [1.1.0] - 2026-11-27 - Fase III: pipeline MLOps/GitOps
 ### Agregado

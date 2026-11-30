@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=TB; bgcolor=white; nodesep=0.3; ranksep=0.45; newrank=true;
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, fillcolor="#EEF3F8", color="#4A6C8F", width=1.6];
+  edge [color="#555555", fontname="Arial", fontsize=9];
+  pr [label="1. Rama + Pull Request\ncódigo · datos · params.yaml", fillcolor="#FFFFFF"];
+  subgraph cluster_ci { label="2. CI (ci.yml) · cada push y PR"; style=rounded; color="#2E7D32"; fontname="Arial"; fontsize=11;
+    lint [label="Lint (ruff)"]; dat [label="Contrato de datos"]; tst [label="pytest · 37 pruebas"]; lint -> dat -> tst; {rank=same; lint; dat; tst;} }
+  subgraph cluster_ct { label="3. CT (train.yml) · cambios en data/ src/ params"; style=rounded; color="#1565C0"; fontname="Arial"; fontsize=11;
+    prep [label="prep → validar"]; tr [label="Entrenar (LR, C=10)"]; gate [label="Quality gate", shape=diamond, fillcolor="#FFF3E0", color="#E65100"]; prep -> tr -> gate; {rank=same; prep; tr; gate;} }
+  merge [label="4. Merge a main\n(ruleset: PR + CI verde)", fillcolor="#FFFFFF"];
+  subgraph cluster_rel { label="5. Release (release.yml) · tag vX.Y.Z"; style=rounded; color="#6A1B9A"; fontname="Arial"; fontsize=11;
+    bld [label="Build Docker"]; smk [label="Smoke test"]; ghcr [label="GHCR + GitHub Release\n(imagen + modelo)"]; bld -> smk -> ghcr; {rank=same; bld; smk; ghcr;} }
+  subgraph cluster_dep { label="6. Deploy GitOps (deploy.yml)"; style=rounded; color="#6A1B9A"; fontname="Arial"; fontsize=11;
+    man [label="PR cambia\ndeploy/staging.env"]; stg [label="Staging: pull +\nsmoke test"]; man -> stg; {rank=same; man; stg;} }
+  mon [label="7. Monitoreo (Act. 8)\nSLO · drift · runbooks", fillcolor="#FCE4EC", color="#AD1457"];
+  rej [label="FAIL: no avanza", fillcolor="#FFEBEE", color="#C62828"]; {rank=same; mon; man;}
+  pr -> lint; pr -> prep; tst -> merge; gate -> merge [label="PASS"]; gate -> rej [label="FAIL"];
+  merge -> bld; ghcr -> man; stg -> mon;
+  mon -> pr [label="drift / incidente → nuevo PR · rollback = revertir", style=dashed, constraint=false];
+}
